@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DELETE(Promises)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+        background-color: #f4f7f6;
+      }
+      .container {
+        max-width: 500px;
+        margin: auto;
+        border: 1px solid #ddd;
+        padding: 25px;
+        border-radius: 12px;
+        background-color: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #333;
+        text-align: center;
+      }
+      label {
+        font-weight: bold;
+        color: #555;
+      }
+      input {
+        width: 100%;
+        margin: 10px 0 20px 0;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        background-color: #3498db;
+        margin-right: 5px;
+      }
+
+      button:hover {
+        background-color: #3886ba;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>DELETE Request (Promise .then)</h2>
+      <label>Id:</label>
+      <input type="text" id="dlt-id" placeholder="Enter id to delete" />
+      <button onclick="deleteData()" id="delete-btn">Delete Post</button>
+
+      <p id="msg"></p>
+    </div>
+    <script>
+      let isLoading = false;
+
+      const dltInput = document.getElementById("dlt-id");
+      const msgLabel = document.getElementById("msg");
+      const deleteBtn = document.getElementById("delete-btn");
+      function deleteData() {
+        if (isLoading) return;
+        const dltId = dltInput.value.trim();
+        console.log(dltId);
+
+        if (!dltId) {
+          msgLabel.innerHTML = "plesde enter id to delete post..!";
+          msgLabel.style.color = "red";
+          dltInput.style.borderColor = "red";
+          return;
+        }
+        isLoading = true;
+        deleteBtn.disabled = true;
+        deleteBtn.style.opacity = "0.5";
+        msgLabel.innerText = "Processing...";
+        dltInput.style.borderColor = "black";
+
+        fetch(`https://jsonplaceholder.typicode.com/posts/${dltId}`, {
+          method: "DELETE",
+        })
+          .then((response) => {
+            if (response.ok) {
+              return response.json();
+            } else {
+              throw new Error("Something wrong..!");
+            }
+          })
+          .then((data) => {
+            console.log("Response:", data);
+            msgLabel.style.color = "green";
+            msgLabel.innerText = `Post has been deleted successfully with id:  ${dltId}`;
+          })
+          .catch((error) => {
+            console.log("Error:", error);
+            msgLabel.style.color = "red";
+            msgLabel.innerText = " " + error.message;
+            dltInput.style.borderColor = "red";
+          });
+      }
+    </script>
+  </body>
+</html>

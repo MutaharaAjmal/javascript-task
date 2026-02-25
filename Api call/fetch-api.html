@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Fetch API Example</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f2f5;
+        margin: 0;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Fetch Api(Using Promise...)</h2>
+      <button id="fetchBtn">Get Data from Api</button>
+      <div id="display"></div>
+    </div>
+    <script>
+      const getBtn = document.getElementById("fetchBtn");
+      getBtn.addEventListener("click", () => {
+        const resultDiv = document.getElementById("display");
+        resultDiv.innerText = "Loading...";
+
+        fetch("https://jsonplaceholder.typicode.com/posts/1")
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Error in Network response.");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log(data);
+            resultDiv.innerHTML = `
+                        <h4>ID: ${data.id}</h4>
+                        <p><strong>Title:</strong> ${data.title}</p>
+                        <p><strong>Body:</strong> ${data.body}</p>
+                    `;
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            resultDiv.innerText = "Error: " + error.message;
+          });
+      });
+    </script>
+  </body>
+</html>

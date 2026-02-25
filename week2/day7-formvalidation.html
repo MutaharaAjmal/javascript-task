@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+      background-color: #f4f4f9;
+    }
+
+    form {
+      border-radius: 5px;
+      background-color: #ffffff;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      display: inline-block;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 30%;
+
+      padding: 14px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #registerBtn {
+      background-color: #4c82af;
+
+      color: white;
+    }
+
+    #registerBtn:hover {
+      background-color: #6781c2;
+    }
+    #clearBtn {
+      background-color: rgb(253, 54, 54);
+      color: #f2f2f2;
+    }
+    #clearBtn:hover {
+      background-color: rgb(196, 64, 64);
+    }
+  </style>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculator</title>
+  </head>
+  <body>
+    <nav>
+      <a href="day6-QuizApp.html">Quiz App</a> |
+      <a href="day7-formvalidation.html">Form Validation</a> |
+      <a href="day8-modernjsRefactoring.html">JS Refactoring</a> |
+      <a href="day9-weatherapi.html">Weather Api</a> |
+      <a href="day10-RobustForm.html">Robust Form</a>
+    </nav>
+    <br />
+
+    <form action="/action_page.php" method="post">
+      <h2>Form Validation</h2>
+      <label for="username">User Name</label>
+      <input type="text" id="username" placeholder="Enter your name" />
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter valid email address" />
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter 8 digit password"
+      />
+      <p id="warning"></p>
+      <button id="registerBtn">Register</button>
+      <button id="clearBtn">Clear</button>
+    </form>
+  </body>
+  <script>
+    const registrationForm = document.querySelector("form");
+    const btnClear = document.getElementById("clearBtn");
+    const userInput = document.getElementById("username");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const warningText = document.getElementById("warning");
+
+    registrationForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const userName = userInput.value;
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      if (userName === "" || email === "" || password === "") {
+        warningText.innerText = "Please enter required fields !";
+        warningText.style.color = "red";
+        if (userName === "") userInput.style.borderColor = "red";
+        if (email === "") emailInput.style.borderColor = "red";
+        if (password === "") passwordInput.style.borderColor = "red";
+        return;
+      }
+
+      if (password.length < 8) {
+        warningText.innerText = "Password must be at least 8 digits! !";
+        warningText.style.color = "red";
+        passwordInput.style.borderColor = "red";
+        return;
+      }
+      //   let result;
+      warningText.innerText = "Registration successfull";
+      warningText.style.color = "green";
+      emailInput.style.borderColor = "black";
+      passwordInput.style.borderColor = "black";
+    });
+
+    [userInput, emailInput, passwordInput].forEach((input) => {
+      input.addEventListener("input", function () {
+        this.style.borderColor = "#ccc";
+        warningText.innerText = "";
+      });
+    });
+
+    btnClear.addEventListener("click", function (event) {
+      event.preventDefault();
+      userInput.value = "";
+      emailInput.value = "";
+      passwordInput.value = "";
+      warningText.innerText = "";
+      userInput.style.borderColor = "black";
+      emailInput.style.borderColor = "black";
+      passwordInput.style.borderColor = "black";
+    });
+  </script>
+</html>

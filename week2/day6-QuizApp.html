@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz App</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        background-color: #f4f4f9;
+      }
+
+      #quiz-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 400px;
+        text-align: center;
+      }
+
+      #options-container {
+        text-align: left;
+        margin: 20px 0;
+      }
+
+      .option-item {
+        display: block;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .option-item:hover {
+        background-color: #f7f7f7;
+      }
+
+      #submit-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      #submit-btn:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="day6-QuizApp.html">Quiz App</a> |
+      <a href="day7-formvalidation.html">Form Validation</a> |
+      <a href="day8-modernjsRefactoring.html">JS Refactoring</a> |
+      <a href="day9-weatherapi.html">Weather Api</a> |
+      <a href="day10-RobustForm.html">Robust Form</a>
+    </nav>
+    <br />
+    <div class="quiz-wrapper">
+      <h1 style="text-align: center">Quiz App</h1>
+      <div id="quiz-card">
+        <h2 id="question-text">Loading Question...</h2>
+
+        <div id="options-container"></div>
+
+        <button id="submit-btn">Submit Answer</button>
+        <p id="feedback"></p>
+      </div>
+    </div>
+    <script>
+      const questionsList = [
+        {
+          question: "'typeof []' operator in JS returns?",
+          options: ["Array", "Object", "List", "Undefined"],
+          correct: 1,
+        },
+        {
+          question: "Which keyword create 'Block Scope'?",
+          options: ["var", "let/const", "function", "None"],
+          correct: 1,
+        },
+        {
+          question: "Output of '2' + 2 will be?",
+          options: ["4", "22", "Error", "NaN"],
+          correct: 1,
+        },
+        {
+          question: "Full form of DOM is: ?",
+          options: [
+            "Document Object Model",
+            "Data Object Main",
+            "Desktop Oriented Mode",
+          ],
+          correct: 0,
+        },
+      ];
+
+      // let shuffledQuestion;
+      let currentIdx = 0;
+      const questionEl = document.getElementById("question-text");
+      const optionsEl = document.getElementById("options-container");
+      const feedbackEl = document.getElementById("feedback");
+
+      function shuffle(array) {
+        let currentIndex = array.length;
+
+        // While there remain elements to shuffle...
+        while (currentIndex != 0) {
+          // Pick a remaining element...
+          let randomIndex = Math.floor(Math.random() * currentIndex);
+          currentIndex--;
+
+          // And swap it with the current element.
+          [array[currentIndex], array[randomIndex]] = [
+            array[randomIndex],
+            array[currentIndex],
+          ];
+        }
+      }
+      shuffle(questionsList);
+      console.log(questionsList);
+
+      // shuffledQuestion = questionsList.sort(() => Math.random() - 0.5);
+
+      function loadQuiz() {
+        const currentItem = questionsList[currentIdx];
+        questionEl.textContent = `${currentIdx + 1}. ${currentItem.question}`;
+        optionsEl.innerHTML = "";
+
+        currentItem.options.forEach((opt, i) => {
+          optionsEl.innerHTML += `
+      <label class="option-item">
+        <input type="radio" name="answer" value="${i}"> 
+        ${opt}
+      </label>
+    `;
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = () => {
+        const selected = document.querySelector('input[name="answer"]:checked');
+
+        if (!selected) {
+          alert("Firstly, select an option please!");
+          return;
+        }
+        const isCorrect =
+          parseInt(selected.value) === questionsList[currentIdx].correct;
+        if (isCorrect) {
+          feedbackEl.textContent = "Correct Answer.";
+          feedbackEl.style.color = "green";
+          // show next question
+          setTimeout(() => {
+            currentIdx++;
+            if (currentIdx < questionsList.length) {
+              loadQuiz();
+              feedbackEl.textContent = "";
+            } else {
+              document.getElementById("quiz-card").innerHTML =
+                "<h2>Quiz Finished!</h2>";
+            }
+          }, 1500);
+        } else {
+          feedbackEl.textContent = "Wrong Answer.Try Again! ";
+          feedbackEl.style.color = "red";
+          selected.checked = false;
+        }
+      };
+
+      loadQuiz();
+    </script>
+  </body>
+</html>

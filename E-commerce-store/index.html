@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ECOMMERCE Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="glass-nav">
+      <div class="nav-container">
+        <div class="logo">ECOMMERECE <span>STORE</span></div>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="search-wrapper">
+            <input type="text" id="searchBar" placeholder="Search..." />
+          </div>
+          <div class="cart-trigger">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <i
+          class="fas fa-times"
+          style="cursor: pointer"
+          onclick="toggleCart()"
+        ></i>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total:</span>
+          <span id="grandTotal">$0.00</span>
+        </div>
+        <button
+          onclick="checkout()"
+          class="add-btn"
+          style="background: var(--accent); color: #fff"
+        >
+          CHECKOUT
+        </button>
+      </div>
+    </div>
+    <section class="hero-banner">
+      <div class="hero-text">
+        <span>Essential Collection 2026</span>
+        <h1>
+          Quality <em style="color: var(--accent)"> Meets</em> <br />
+          Minimalism
+        </h1>
+        <button class="btn-shop">Explore Shop</button>
+      </div>
+    </section>
+
+    <section class="shop-container">
+      <div class="section-title">
+        <h2>Trending Now</h2>
+      </div>
+      <div id="productContainer" class="grid-layout"></div>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>

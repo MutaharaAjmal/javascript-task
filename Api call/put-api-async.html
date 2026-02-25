@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PUT Method (Async/Await) Practice</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+        background-color: #f4f7f6;
+      }
+      .container {
+        max-width: 500px;
+        margin: auto;
+        border: 1px solid #ddd;
+        padding: 25px;
+        border-radius: 12px;
+        background-color: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #333;
+        text-align: center;
+      }
+      label {
+        font-weight: bold;
+        color: #555;
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin: 10px 0 20px 0;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        margin-right: 5px;
+      }
+      .btn-async {
+        background-color: #3498db;
+      }
+      .btn-async:hover {
+        background-color: #3886ba;
+      }
+      #status {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 6px;
+        display: none;
+        text-align: center;
+        font-weight: bold;
+      }
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+        display: block !important;
+        border: 1px solid #c3e6cb;
+      }
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        display: block !important;
+        border: 1px solid #f5c6cb;
+      }
+      pre {
+        background: #f8f9fa;
+        padding: 10px;
+        border: 1px solid #eee;
+        overflow-x: auto;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Update Post (Async/Await)</h2>
+
+      <label>Title:</label>
+      <input type="text" id="postTitle" value="Learn Async/Await!" />
+
+      <label>Body:</label>
+      <textarea id="postBody">Updating data using  Async/Await </textarea>
+
+      <button class="btn-async" id="updateBtn" onclick="updateWithAsync()">
+        Update Post
+      </button>
+
+      <div id="status"></div>
+
+      <div id="result" style="margin-top: 20px"></div>
+    </div>
+
+    <script>
+      let isLoading = false;
+      const btn = document.getElementById("updateBtn");
+      const statusBox = document.getElementById("status");
+      const resultBox = document.getElementById("result");
+
+      // --- 2. Put with Async/Await ---
+      async function updateWithAsync() {
+        if (isLoading) return;
+
+        // Reset UI
+        statusBox.innerText = "Processing request...";
+        statusBox.className = "";
+        statusBox.style.display = "block";
+        resultBox.innerHTML = "";
+
+        isLoading = true;
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+
+        const titleVal = document.getElementById("postTitle").value;
+        const bodyVal = document.getElementById("postBody").value;
+
+        const dataSend = JSON.stringify({
+          id: 1,
+          title: titleVal,
+          body: bodyVal,
+          userId: 1,
+        });
+
+        const url = "https://jsonplaceholder.typicode.com/posts/1";
+
+        try {
+          // Await fetch
+          const response = await fetch(url, {
+            method: "PUT",
+            body: dataSend,
+            headers: { "Content-type": "application/json; charset=UTF-8" },
+          });
+
+          // Check if response is okay
+          if (!response.ok) {
+            throw new Error(`Server Error: ${response.status}`);
+          }
+
+          // Await JSON parsing
+          const data = await response.json();
+
+          // Update UI on success
+          statusBox.innerText = "Post Updated Successfully!";
+          statusBox.className = "success";
+          resultBox.innerHTML = `
+            <strong>Server Response (JSON):</strong>
+            <pre>${JSON.stringify(data, null, 2)}</pre>
+          `;
+        } catch (err) {
+          // Catch any errors (Network or Manual Throw)
+          statusBox.innerText = "❌ " + err.message;
+          statusBox.className = "error";
+          console.error("Fetch Error:", err);
+        } finally {
+          // Always reset loading state
+          isLoading = false;
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      }
+    </script>
+  </body>
+</html>

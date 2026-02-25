@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Record manangemnet</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        background-color: #f4f4f9;
+      }
+      .container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+      .form-container {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        /* width: 550px;
+         */
+        width: 70%;
+      }
+      input {
+        width: 40%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      button#addBtn {
+        padding: 10px;
+        background-color: #28a745;
+        color: white;
+        width: 43%;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      li {
+        background: #eee;
+        margin-bottom: 8px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      .delete-btn:hover {
+        background: #c82333;
+      }
+      .delete-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="day1-Calculator.html">Calculator</a> |
+      <a href="day2-GuessingGame.html">Guessing Game</a> |
+      <a href="day3-TemperatureConvertor.html">Temperature Convertor</a> |
+      <a href="day4-TodoList.html">Todo List</a> |
+      <a href="day5-StudentRecord.html">Student Record manangemnet</a>
+    </nav>
+    <br />
+    <div class="form-container">
+      <h2>Student record manangemnet</h2>
+      <h3>Add New Student</h3>
+      <input type="text" id="fname" placeholder="First Name" />
+      <input type="text" id="lname" placeholder="Last Name" /><br /><br />
+      <input type="number" id="rollNo" placeholder="Roll No" />
+      <input type="text" id="class" placeholder="Class" /><br /><br />
+
+      <input type="number" id="score" placeholder="Score" />
+      <button id="addBtn" onclick="addNewStudent()">Add Student</button>
+      <hr />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Class</th>
+            <th>Grade</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      let students = [
+        {
+          firstName: "Ali",
+          lastName: "Ahmed",
+          rollNo: 3,
+          className: 12,
+          score: 85,
+        },
+      ];
+
+      function addNewStudent() {
+        const fNameInput = document.getElementById("fname").value;
+        const lNameInput = document.getElementById("lname").value;
+        const scoreInput = document.getElementById("score").value;
+        const rollNo = document.getElementById("rollNo").value;
+        const className = document.getElementById("class").value;
+
+        if (fNameInput && lNameInput && scoreInput && rollNo && className) {
+          const newStudent = {
+            firstName: fNameInput,
+            lastName: lNameInput,
+            rollNo: rollNo,
+            className: className,
+            score: parseInt(scoreInput),
+          };
+          students.push(newStudent);
+          document.getElementById("fname").value = "";
+          document.getElementById("lname").value = "";
+          document.getElementById("score").value = "";
+          document.getElementById("rollNo").value = "";
+          document.getElementById("class").value = "";
+
+          renderRecords(); // Screen refresh karein
+        } else {
+          alert("Please fill all fields!");
+        }
+      }
+      function deleteStudent(index) {
+        // students.splice(index, 1);
+        students = students.filter((s, i) => i !== index);
+        renderRecords();
+      }
+      function renderRecords() {
+        console.log(Object.keys(students));
+        console.log(Object.values(students));
+        console.log(Object.entries(students));
+        const tableBody = document.getElementById("studentTableBody");
+        tableBody.innerHTML = "";
+        console.log(students);
+
+        students.forEach((student, index) => {
+          // Yahan ho rahi hai destructuring
+          const { firstName, lastName, rollNo, score, className } = student;
+          let grade = "F";
+          if (score >= 80) grade = "A";
+          else if (score >= 60) grade = "B";
+          else if (score >= 50) grade = "C";
+          const fullName = `${firstName} ${lastName}`;
+          console.log(index);
+
+          tableBody.innerHTML += `
+                <tr>
+                    <td>${fullName}</td>
+                    <td>${rollNo}</td>
+                    <td>${className}</td>
+                    <td><strong style="color: ${score >= 50 ? "green" : "red"}">${grade}</strong></td>
+                    
+                    <td>
+                        <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+      }
+
+      // Initial call
+      renderRecords();
+    </script>
+  </body>
+</html>

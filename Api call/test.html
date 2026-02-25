@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Management System</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f4f4;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+      }
+      .btn-add {
+        background: #28a745;
+        color: white;
+        width: 100%;
+      }
+      .btn-edit {
+        background: #ffc107;
+        color: black;
+        margin-right: 5px;
+      }
+      .btn-delete {
+        background: #dc3545;
+        color: white;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Add New User</h2>
+      <div class="form-group">
+        <input type="text" id="username" placeholder="Username" />
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" placeholder="Email Address" />
+      </div>
+      <div class="form-group">
+        <input type="password" id="password" placeholder="Password" />
+      </div>
+
+      <input type="hidden" id="editUserId" />
+      <button id="mainBtn" class="btn-add" onclick="addUser()">Add User</button>
+      <!-- <button class="btn-add" onclick="addUser()">Add User</button> -->
+
+      <hr />
+
+      <h2>Users List</h2>
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="userListBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      // 1. Page load hotay hi users dikhao (GET)
+      window.onload = fetchUsers;
+
+      async function fetchUsers() {
+        const tableBody = document.getElementById("userListBody");
+        tableBody.innerHTML = "<tr><td colspan='3'>Loading users...</td></tr>";
+
+        try {
+          const response = await fetch("https://fakestoreapi.com/users");
+          const users = await response.json();
+
+          tableBody.innerHTML = ""; // Loading hataya
+          users.forEach((user) => {
+            const row = `
+                    <tr>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editUser(${user.id}, '${user.username}', '${user.email}')">Edit</button>
+                            <button class="btn-delete" onclick="deleteUser(${user.id}, this)">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            tableBody.innerHTML += row;
+          });
+        } catch (error) {
+          console.error("Error fetching users:", error);
+        }
+      }
+
+      // 2. Naya User add karne ka function (POST)
+      async function addUser() {
+        const username = document.getElementById("username").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (!username || !email || !password) {
+          alert("Sari fields bharen!");
+          return;
+        }
+
+        const newUser = {
+          email: email,
+          username: username,
+          password: password,
+          name: { firstname: "John", lastname: "Doe" }, // API ki requirement
+          address: {
+            city: "Kilcoole",
+            street: "7835 new road",
+            number: 3,
+            zipcode: "12926-3874",
+            geolocation: { lat: "-37.3159", long: "81.1496" },
+          },
+          phone: "1-570-236-7033",
+        };
+
+        try {
+          const response = await fetch("https://fakestoreapi.com/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newUser),
+          });
+
+          const result = await response.json();
+          console.log("Success:", result);
+          alert("User has been add successfully with ID: " + result.id + "");
+
+          // Note: Fake API asli list update nahi karti,
+          // is liye  manually table mein row add kia h dikhane ke liye
+          const tableBody = document.getElementById("userListBody");
+          const newRow = `
+                <tr style="background-color: #e2f3e5;">
+                    <td>${username}</td>
+                    <td>${email}</td>
+                    <td>
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete" onclick="deleteUser(${result.id}, this)">Delete</button>
+                    </td>
+                </tr>
+            `;
+          tableBody.innerHTML = newRow + tableBody.innerHTML;
+        } catch (error) {
+          console.error("Error adding user:", error);
+        }
+      }
+
+      //3. update user
+      // 1. Edit Mode: Data ko wapis form mein lana
+      function editUser(id, username, email) {
+        document.getElementById("username").value = username;
+        document.getElementById("email").value = email;
+        document.getElementById("editUserId").value = id; // ID save kar li
+
+        // Button ka text aur function badal dein
+        const btn = document.getElementById("mainBtn");
+        btn.innerText = "Update User Details";
+        btn.style.background = "#ffc107";
+        btn.style.color = "black";
+        btn.onclick = updateUser; // Ab ye click pe update chalayega
+      }
+
+      // 2. Update Function (PUT Request)
+      async function updateUser() {
+        const id = document.getElementById("editUserId").value;
+        const username = document.getElementById("username").value;
+        const email = document.getElementById("email").value;
+
+        const updatedData = {
+          email: email,
+          username: username,
+          password: "password123", // API requirement
+          name: { firstname: "Updated", lastname: "User" },
+        };
+
+        try {
+          const response = await fetch(`https://fakestoreapi.com/users/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedData),
+          });
+
+          if (response.ok) {
+            const result = await response.json();
+            console.log("Update Success:", result);
+            alert("User updated successfully on server!");
+            resetForm();
+            // Poori list refresh kar dein taake naya data dikhay (Optional)
+            fetchUsers();
+          }
+        } catch (error) {
+          console.error("Update failed:", error);
+        }
+      }
+
+      // Form reset karne ka chota sa helper function
+      function resetForm() {
+        document.getElementById("username").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("editUserId").value = "";
+        const btn = document.getElementById("mainBtn");
+        btn.innerText = "Add User";
+        btn.style.background = "#28a745";
+        btn.style.color = "white";
+        btn.onclick = addUser;
+      }
+
+      // 4. delete user
+      async function deleteUser(id, buttonElement) {
+        // User se confirmation lena
+        if (!confirm("Are you sure you want to delete this user??")) return;
+
+        try {
+          // 1. API ko request bheji
+          const response = await fetch(`https://fakestoreapi.com/users/${id}`, {
+            method: "DELETE",
+          });
+
+          if (response.ok) {
+            const deletedData = await response.json();
+            console.log("Data deleted", deletedData);
+
+            // 2. UI se row hatana (Visual Delete)
+            // buttonElement se uski parent 'tr' (row) dhoond kar remove karna
+            const row = buttonElement.closest("tr");
+            row.remove();
+
+            alert(`User ID ${id} has been deleted successfully ..!!!`);
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          alert("Delete fails..!");
+        }
+      }
+    </script>
+  </body>
+</html>

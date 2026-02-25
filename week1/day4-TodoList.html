@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Todo List</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        background-color: #f4f4f9;
+      }
+      .container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+      input {
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      button#addBtn {
+        padding: 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+      li {
+        background: #eee;
+        margin-bottom: 8px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 4px;
+      }
+      .delete-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="day1-Calculator.html">Calculator</a> |
+      <a href="day2-GuessingGame.html">Guessing Game</a> |
+      <a href="day3-TemperatureConvertor.html">Temperature Convertor</a> |
+      <a href="day4-TodoList.html">Todo List</a> |
+      <a href="day5-StudentRecord.html">Student Record manangemnet</a>
+    </nav>
+    <br />
+    <div class="container">
+      <form>
+        <h2>Todo List Manager</h2>
+        <input type="text" id="taskInput" placeholder="Add new Task..." />
+        <button id="addBtn" onclick="addTask()">Add</button>
+
+        <ul id="taskList"></ul>
+      </form>
+    </div>
+
+    <script>
+      let todos = [];
+
+      const taskInput = document.getElementById("taskInput");
+      const addBtn = document.getElementById("addBtn");
+      const taskList = document.getElementById("taskList");
+
+      function renderTodos() {
+        taskList.innerHTML = ""; //  list clear
+
+        for (let i = 0; i < todos.length; i++) {
+          const task = todos[i];
+          const li = document.createElement("li");
+          li.innerHTML = `
+                      ${task}
+                      <button class="delete-btn" onclick="deleteTask(${i})">Delete</button>
+                  `;
+          taskList.appendChild(li);
+        }
+        // todos.forEach((task, index) => {
+        //   const li = document.createElement("li");
+        //   li.innerHTML = `
+        //         ${task}
+        //         <button class="delete-btn" onclick="deleteTask(${index})">Delete</button>
+        //     `;
+        //   taskList.appendChild(li);
+        // });
+      }
+
+      addBtn.onclick = function (event) {
+        event.preventDefault();
+        const taskValue = taskInput.value;
+        if (taskValue !== "") {
+          todos.push(taskValue); // added items list ky end m aty
+          // todos.unshift(taskValue); // addded items start me aty  list ky
+          taskInput.value = "";
+          renderTodos(); // List update
+        }
+      };
+
+      const deleteTask = (index) => {
+        todos.splice(index, 1); // Removes one item starting at the specified index
+        renderTodos(); // List update
+      };
+    </script>
+  </body>
+</html>

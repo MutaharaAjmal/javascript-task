@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Record System</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .form-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 10px;
+        background: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #218838;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      .delete-btn {
+        background: #dc3545;
+      }
+      .delete-btn:hover {
+        background: #c82333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Student Record System</h2>
+
+      <div class="form-container">
+        <input type="text" id="name" placeholder="Student Name" />
+        <input type="text" id="rollNo" placeholder="Roll Number" />
+        <input type="text" id="className" placeholder="Class" />
+        <input type="number" id="math" placeholder="Math Marks" />
+        <input type="number" id="science" placeholder="Science Marks" />
+        <button onclick="addBtnHandler()">Add Student</button>
+      </div>
+
+      <hr />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Class</th>
+            <th>Grade</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      // 1. Student Blueprint
+      class Student {
+        constructor(id, name, rollNo, className, marks) {
+          this.id = id;
+          this.name = name;
+          this.rollNo = rollNo;
+          this.className = className;
+          this.marks = marks;
+        }
+
+        // Helper function to calculate grade
+        static getGrade(marks) {
+          const avg = (Number(marks.math) + Number(marks.science)) / 2;
+          if (avg >= 80) return "A";
+          if (avg >= 60) return "B";
+          return "C";
+        }
+      }
+
+      // 2. System Manager
+      const StudentSystem = {
+        students: [],
+
+        addStudent(name, rollNo, className, math, science) {
+          // Validation
+          if (!name || !rollNo || !className)
+            return alert("Please fill all fields");
+
+          const id = Date.now();
+          const newStudent = new Student(id, name, rollNo, className, {
+            math,
+            science,
+          });
+
+          this.students.push(newStudent);
+          this.saveAndRender();
+        },
+
+        deleteStudent(id) {
+          this.students = this.students.filter((s) => s.id !== id);
+          this.saveAndRender();
+        },
+
+        saveAndRender() {
+          localStorage.setItem("studentRecords", JSON.stringify(this.students));
+          this.render();
+        },
+
+        loadData() {
+          const data = localStorage.getItem("studentRecords");
+          this.students = data ? JSON.parse(data) : [];
+          this.render();
+        },
+
+        render() {
+          const tableBody = document.getElementById("studentTableBody");
+          tableBody.innerHTML = "";
+
+          this.students.forEach((s) => {
+            const grade = Student.getGrade(s.marks);
+            tableBody.innerHTML += `
+                <tr>
+                    <td>${s.name}</td>
+                    <td>${s.rollNo}</td>
+                    <td>${s.className}</td>
+                    <td><strong>${grade}</strong></td>
+                    <td>
+                        <button class="delete-btn" onclick="StudentSystem.deleteStudent(${s.id})">Delete</button>
+                    </td>
+                </tr>
+            `;
+          });
+        },
+      };
+
+      // 3. UI Helper functions
+      function addBtnHandler() {
+        const name = document.getElementById("name").value;
+        const rollNo = document.getElementById("rollNo").value;
+        const className = document.getElementById("className").value;
+        const math = document.getElementById("math").value;
+        const science = document.getElementById("science").value;
+
+        StudentSystem.addStudent(name, rollNo, className, math, science);
+
+        // Clear inputs
+        document
+          .querySelectorAll("input")
+          .forEach((input) => (input.value = ""));
+      }
+
+      // Initial Load
+      window.onload = () => StudentSystem.loadData();
+    </script>
+  </body>
+</html>

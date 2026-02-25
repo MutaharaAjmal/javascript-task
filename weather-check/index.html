@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Weather Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <aside class="sidebar">
+        <div class="logo">☁️</div>
+        <nav>
+          <div class="nav-item active">🏠</div>
+          <div class="nav-item">🗺️</div>
+          <div class="nav-item">📍</div>
+          <div class="nav-item">⚙️</div>
+        </nav>
+      </aside>
+
+      <main class="dashboard-content">
+        <header class="header">
+          <input
+            type="text"
+            id="city-input"
+            placeholder="Search for cities..."
+          />
+          <button id="search-btn">Search</button>
+        </header>
+
+        <div id="recent-searches-list" class="recent-searches"></div>
+        <div class="grid-layout">
+          <section class="left-panel">
+            <div class="main-card">
+              <div class="city-info">
+                <h2 id="city">Loading...</h2>
+                <p id="date">-- -- --</p>
+              </div>
+              <div class="temp-box">
+                <h1 id="temp">0°C</h1>
+                <img id="icon" src="" alt="" />
+              </div>
+            </div>
+
+            <div class="hourly-forecast">
+              <h3 class="forecast-title">Today's Forecast</h3>
+              <div class="hourly-grid" id="hourly-container"></div>
+            </div>
+            <!-- <div class="recent-searches" id="recent-searches-list">hj</div> -->
+          </section>
+
+          <section class="right-panel">
+            <h3>Today's Highlights</h3>
+            <div class="highlights-grid">
+              <div class="h-card">
+                <span>UV Index</span>
+                <h4 id="uv">Normal</h4>
+              </div>
+              <div class="h-card">
+                <span>Wind Status</span>
+                <h4 id="wind">0 km/h</h4>
+              </div>
+              <div class="h-card">
+                <span>Humidity</span>
+                <h4 id="humidity">0%</h4>
+              </div>
+              <div class="h-card">
+                <span>Visibility</span>
+                <h4 id="vis">0 km</h4>
+              </div>
+              <div class="h-card">
+                <span>Feels Like</span>
+                <h4 id="feels-like">0°C</h4>
+              </div>
+              <div class="h-card">
+                <span>Pressure</span>
+                <h4 id="pressure">0 hPa</h4>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

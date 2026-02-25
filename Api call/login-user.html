@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login Post Await</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f2f5;
+        margin: 0;
+      }
+      .login-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      .input-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+      }
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px; /* Checkbox aur text ke beech gap */
+        margin-top: 8px; /* Password field se thoda niche */
+        font-size: 14px;
+        color: #666;
+        cursor: pointer;
+      }
+
+      /* Checkbox ka size fix karne ke liye */
+      .checkbox-group input {
+        width: auto;
+        margin: 0;
+        cursor: pointer;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      #message {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+      }
+      .success {
+        color: green;
+      }
+      .error {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Login Form</h2>
+
+      <div class="input-group">
+        <label>Username (Use: johnd)</label>
+        <input
+          type="text"
+          value="johnd"
+          id="username"
+          placeholder="Enter Username..."
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Password (Use: m38rmF$)</label>
+        <input
+          type="password"
+          id="password"
+          value="m38rmF$"
+          placeholder="Enter Password..."
+        />
+        <label class="checkbox-group">
+          <input type="checkbox" onclick="togglePassword()" />
+          <span>Show Password</span>
+        </label>
+      </div>
+
+      <button id="loginBtn" onclick="handleLogin()">Login</button>
+
+      <div id="message"></div>
+    </div>
+
+    <script>
+      let isLoading = false;
+
+      function togglePassword() {
+        var pswd = document.getElementById("password");
+        if (pswd.type === "password") {
+          pswd.type = "text";
+        } else {
+          pswd.type = "password";
+        }
+      }
+      async function handleLogin() {
+        if (isLoading) return;
+
+        const loginBtn = document.getElementById("loginBtn");
+        const userVal = document.getElementById("username").value;
+        const passVal = document.getElementById("password").value;
+        const msg = document.getElementById("message");
+
+        isLoading = true;
+        loginBtn.disabled = true;
+        loginBtn.style.opacity = "0.5";
+        // Loading message
+        msg.innerText = "Checking credentials...";
+        msg.className = "";
+
+        // API ko bhejne ke liye data
+        const loginDetails = {
+          username: userVal,
+          password: passVal,
+        };
+
+        try {
+          // POST request shuru
+          const response = await fetch("https://fakestoreapi.com/auth/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(loginDetails),
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            console.log(data);
+
+            console.log("Token received:", data.token);
+            msg.innerText = "Login Successful!";
+            msg.className = "success";
+          } else {
+            // Agar status 401 wagera ho
+            msg.innerText = " Incorrect Username or Password!";
+            msg.className = "error";
+          }
+        } catch (error) {
+          msg.innerText = "Couldnot connect to  Server..";
+          msg.className = "error";
+          console.error("Error details:", error);
+        }
+      }
+    </script>
+  </body>
+</html>

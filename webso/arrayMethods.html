@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Array methods</title>
+  </head>
+  <body>
+    <script>
+      let fruits = ["Apple", "Banana"];
+
+      fruits.push("Mango"); // ["Apple", "Banana", "Mango"] (End mein add hua)
+      fruits.pop(); // ["Apple", "Banana"] (End se delete hua)
+      fruits.unshift("Orange"); // ["Orange", "Apple", "Banana"] (Start mein add hua)
+      fruits.shift(); // ["Apple", "Banana"] (Start se delete hua)
+      fruits.push("kiwi");
+      //====map function
+      let numbers = [1, 2, 3];
+      let doubled = numbers.map((num) => num * 2);
+      console.log(doubled);
+
+      //====== filter function
+      let ages = [12, 18, 25, 10];
+      let adults = ages.filter((age) => age >= 18);
+      console.log(adults);
+
+      // =======reduce
+      let cartValues = [100, 200, 300];
+      let total = cartValues.reduce((sum, price) => sum + price, 0);
+      console.log(total);
+
+      // ===== find
+      let users = [
+        { id: 1, name: "Ali" },
+        { id: 2, name: "Sara" },
+      ];
+      let user = users.find((u) => u.id === 2);
+      console.log(user);
+
+      // ====includes
+      let colors = ["Red", "Green", "Blue"];
+      console.log(colors.includes("Red")); // Output: true
+
+      //======some (at least 1 element)
+      let marks = [45, 80, 25, 90];
+      let hasAnyoneFailed = marks.some((mark) => mark < 33);
+      console.log(hasAnyoneFailed);
+
+      // =======every
+      let isEveryonePassed = marks.every((mark) => mark >= 33);
+      console.log(isEveryonePassed);
+
+      // =====slice
+      let pizza = ["Slice1", "Slice2", "Slice3", "Slice4"];
+      let half = pizza.slice(0, 2);
+      console.log(half);
+
+      // ========splice
+      let days = ["Mon", "Tue", "Thu"];
+      days.splice(2, 0, "Wed"); // 2nd index par "Wed" add karo, 0 delete karo
+      console.log(days);
+      //********************slice vs splice******************
+
+      // slice-----not change original array
+      // splice--- transforms original array
+
+      // ======foreach
+      let names = ["Zia", "Khan"];
+      names.forEach((n) => console.log("Hello " + n));
+    </script>
+  </body>
+</html>

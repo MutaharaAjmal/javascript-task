@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Student Record System</title>
+    <style>
+      .student-card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin: 10px 0;
+        width: 300px;
+        border-radius: 8px;
+      }
+      .container {
+        display: flex;
+        gap: 20px;
+      }
+      .form-box {
+        border-right: 2px solid #eee;
+        padding-right: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <form>
+        <label for="fname">Enter your Number here</label>
+        <input type="text" id="num1" placeholder="city or state" />
+
+        <ul id="taskList"></ul>
+      </form>
+    </div>
+
+    <script>
+            const url =
+              "https://gist.githubusercontent.com/Miserlou/c5cd8364bf9b2420bb29/raw/2bf258763cdddd704f8ffd3ea9a3e81d25e2c6f6/cities.json";
+
+        async function getData(url) {
+        const response = await fetch(url);
+
+        return response.json();
+      }
+
+      const data = await getData(url);
+
+      console.log({ data })
+    </script>
+  </body>
+</html>

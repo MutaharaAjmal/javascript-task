@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Post Api (Promises)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f2f5;
+        margin: 0;
+      }
+      .login-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      .input-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #666;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Post Api</h2>
+      <p>Post method using promise (.then())</p>
+      <input type="text" id="titleInput" placeholder="Enter Title..." />
+
+      <button id="post-btn" onclick="submitPost()">Send data</button>
+      <p id="error-msg"></p>
+      <div id="status"></div>
+    </div>
+    <script>
+      const errorMsg = document.getElementById("error-msg");
+      const postBtn = document.getElementById("post-btn");
+      const statusDiv = document.getElementById("status");
+      const titleInput = document.getElementById("titleInput");
+
+      let isLoading = false;
+
+      function submitPost() {
+        // 1. Check if already loading to prevent double submissions
+        if (isLoading) return;
+
+        // 2. Validation: Check if input is empty
+        if (!titleInput.value.trim()) {
+          errorMsg.innerText = "Please enter required fields!";
+          errorMsg.style.color = "red";
+          titleInput.style.borderColor = "red";
+          return;
+        }
+
+        // 3. Clear previous errors and set Loading State
+        errorMsg.innerText = "";
+        titleInput.style.borderColor = "#ddd";
+        isLoading = true;
+        postBtn.disabled = true;
+        postBtn.innerText = "Sending...";
+        postBtn.style.opacity = "0.5";
+
+        const titleVal = titleInput.value;
+
+        fetch("https://jsonplaceholder.typicode.com/posts", {
+          method: "POST",
+          body: JSON.stringify({
+            title: titleVal,
+            body: "Dummy body text",
+            userId: 10,
+          }),
+          headers: { "Content-type": "application/json" },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Server error: " + response.status);
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log("ID assigned by server:", data.id);
+            statusDiv.innerHTML = `Data has been send successfully! New ID:  ${data.id}`;
+            // alert("Data sent successfully! New ID: " + data.id);
+            statusDiv.style.color = "green";
+            titleInput.value = ""; // Clear input on success
+          })
+          .catch((error) => {
+            console.error("Masla ho gaya:", error.message);
+            errorMsg.innerText = "Failed to send data. Try again.";
+          })
+          .finally(() => {
+            // 4. Reset state regardless of success or failure
+            isLoading = false;
+            postBtn.disabled = false;
+            postBtn.innerText = "Send data";
+            postBtn.style.opacity = "1";
+          });
+      }
+    </script>
+  </body>
+</html>

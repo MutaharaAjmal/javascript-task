@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PUT Method (Promise)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+        background-color: #f4f7f6;
+      }
+      .container {
+        max-width: 500px;
+        margin: auto;
+        border: 1px solid #ddd;
+        padding: 25px;
+        border-radius: 12px;
+        background-color: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        margin-right: 5px;
+      }
+      .btn-async {
+        background-color: #2ecc71;
+      }
+      .btn-promise {
+        background-color: #3498db;
+      }
+      #status {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        display: none;
+      }
+      .success {
+        background-color: #d4edda;
+        color: #155724;
+        display: block !important;
+      }
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        display: block !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Update Post (Promise)</h2>
+
+      <label> Title:</label>
+      <input type="text" id="postTitle" value="Learn Promise!" />
+
+      <label> Body:</label>
+      <textarea id="postBody">Updating data using Promise</textarea>
+      <button class="btn-promise" id="updateBtn" onclick="updateWithPromise()">
+        Update Post
+      </button>
+
+      <div id="status"></div>
+
+      <div
+        id="result"
+        style="margin-top: 20px; font-size: 0.9rem; color: #555"
+      ></div>
+    </div>
+
+    <script>
+      let isLoading = false;
+      const btn = document.getElementById("updateBtn");
+      const statusBox = document.getElementById("status");
+      const resultBox = document.getElementById("result");
+
+      // --- 1. Put with Promise (.then)  ---
+      function updateWithPromise() {
+        if (isLoading) return;
+        statusBox.innerText = "Processing...";
+        statusBox.className = "";
+        statusBox.style.display = "block";
+        isLoading = true;
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+        const title = document.getElementById("postTitle").value;
+        const body = document.getElementById("postBody").value;
+        const dataSend = JSON.stringify({
+          id: 1,
+          title: title,
+          body: body,
+          userId: 1,
+        });
+        const url = "https://jsonplaceholder.typicode.com/posts/1";
+        fetch(url, {
+          method: "PUT",
+          body: dataSend,
+          headers: { "Content-type": "application/json; charset=UTF-8" },
+        })
+          .then((response) => {
+            if (!response.ok) throw new Error("Update Failed!");
+            return response.json();
+          })
+          .then((data) => {
+            statusBox.innerText = "Data Updated successfuuly..!";
+            statusBox.className = "success";
+            resultBox.innerHTML = `<strong>Server Response:</strong> <pre>${JSON.stringify(data, null, 2)}</pre>`;
+          })
+          .catch((err) => {
+            statusBox.innerText = +err.msg;
+            statusBox.className = "error";
+            showError(err.message);
+          });
+      }
+    </script>
+  </body>
+</html>
